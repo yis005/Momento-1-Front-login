@@ -1,31 +1,38 @@
-//usuario y contraseña
+// usuario y contraseña
 const USUARIO_CORRECTO = "Margara123";
 const CLAVE_CORRECTA = "Leyendo2025";
 
-//lógica
-function validarAcceso() {
-  let intentos = 3; 
+// intentos
+let intentos = 3;
 
-  //ciclo
-  while (intentos > 0) {
-    const usuarioIngr = prompt(`Ingrese su usuario:`);
-    const claveIngr = prompt(`Ingrese su contraseña:`);
-   
+// DOM
+const usuario = document.getElementById("usuario");
+const clave = document.getElementById("clave");
+const botonEntrar = document.getElementById("botonEntrar");
+const msjBienvenido = document.getElementById("msjBienvenido");
+
+// botón
+botonEntrar.addEventListener("click", function() {
+  const usuarioIngr = usuario.value;
+  const claveIngr = clave.value;
+
+
+  for (; intentos > 0; intentos--) {
     if (usuarioIngr === USUARIO_CORRECTO && claveIngr === CLAVE_CORRECTA) {
-      console.log("¡Bienvenido a nuestra Biblioteca!");
-      break;
+      msjBienvenido.textContent = "¡Bienvenido a nuestra Biblioteca!";
+     
+      break; 
     } else {
-      intentos--;
-      if (intentos > 0) {
-        console.log(`Credenciales incorrectas. Haz intentado ${3 - intentos } de 3.`);
+      if (intentos - 1 > 0) {
+        msjBienvenido.textContent = `Credenciales incorrectas. Intento ${3 - (intentos - 1)} de 3.`;
+      } else {ta
+        msjBienvenido.textContent = "Usuario bloqueado. Ha superado el número de intentos.";
         
-      } else {
-        console.log("Se Ha superado el número de intentos. Usuario bloqueado \n Comuniquese con el administrador");
       }
+      break; 
     }
-    
   }
-}
+});
 
 
-validarAcceso();
+

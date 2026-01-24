@@ -20,18 +20,19 @@ botonEntrar.addEventListener("click", function() {
   for (; intentos > 0; intentos--) {
     if (usuarioIngr === USUARIO_CORRECTO && claveIngr === CLAVE_CORRECTA) {
       msjBienvenido.textContent = "¡Bienvenido a nuestra Biblioteca!";
-     
       break; 
     } else {
-      if (intentos - 1 > 0) {
-        msjBienvenido.textContent = `Credenciales incorrectas. Intento ${3 - (intentos - 1)} de 3.`;
-      } else {ta
+      intentos--;
+      if (intentos > 0) {
+        msjBienvenido.textContent = `Credenciales incorrectas. Te quedan ${intentos} intento(s).`;
+      } else {
         msjBienvenido.textContent = "Usuario bloqueado. Ha superado el número de intentos.";
-        
+     
       }
       break; 
     }
   }
+
 });
 
 
